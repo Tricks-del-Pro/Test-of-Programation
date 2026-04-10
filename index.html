@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>🔥 Ultimate Programming Test</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:linear-gradient(120deg,#0a0a0a,#1b1b2f);
+  color:white;
+  text-align:center;
+}
+
+h1{
+  text-shadow:0 0 15px #00ffcc;
+}
+
+.container{
+  max-width:800px;
+  margin:auto;
+  padding:20px;
+}
+
+select{
+  padding:10px;
+  border-radius:8px;
+  background:#111;
+  color:white;
+  box-shadow:0 0 10px #00ffcc;
+}
+
+.question{
+  background:rgba(255,255,255,0.05);
+  padding:12px;
+  margin:8px;
+  border-radius:12px;
+  text-align:left;
+  box-shadow:0 0 10px rgba(0,255,204,0.2);
+  transition:0.2s;
+}
+
+.question:hover{
+  transform:scale(1.02);
+  box-shadow:0 0 18px #00ffcc;
+}
+
+button{
+  padding:12px 18px;
+  margin-top:15px;
+  background:linear-gradient(90deg,#00ff66,#00ccff);
+  border:none;
+  font-weight:bold;
+  cursor:pointer;
+  border-radius:10px;
+  box-shadow:0 0 15px #00ffcc;
+}
+
+#result{
+  margin-top:20px;
+  font-size:22px;
+  color:#00ffcc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 id="title">🎮 TEST V/F</h1>
+
+🌍 <select id="lang" onchange="render()">
+  <option value="es">Español</option>
+  <option value="en">English</option>
+  <option value="fr">Français</option>
+</select>
+
+<p id="subtitle"></p>
+
+<div id="questions"></div>
+
+<button id="btn" onclick="resultado()">Ver resultado</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const ui = {
+ es:{
+  title:"🎮 TEST PROGRAMACIÓN V/F",
+  subtitle:"Responde si es verdadero o falso",
+  btn:"Ver resultado",
+  true:"Verdadero",
+  false:"Falso",
+  rank:["🟢 NOOB","🟡 INTERMEDIO","🔵 PRO","🔴 AVANZADO","🟣 DIOS"]
+ },
+ en:{
+  title:"🎮 PROGRAMMING TRUE/FALSE TEST",
+  subtitle:"Answer true or false",
+  btn:"Show result",
+  true:"True",
+  false:"False",
+  rank:["🟢 NOOB","🟡 INTERMEDIATE","🔵 PRO","🔴 ADVANCED","🟣 GOD"]
+ },
+ fr:{
+  title:"🎮 TEST PROGRAMMATION VRAI/FAUX",
+  subtitle:"Répondre vrai ou faux",
+  btn:"Voir résultat",
+  true:"Vrai",
+  false:"Faux",
+  rank:["🟢 NOOB","🟡 INTERMÉDIAIRE","🔵 PRO","🔴 AVANCÉ","🟣 DIEU"]
+ }
+};
+
+// 🔥 25 PREGUNTAS REALES
+const questions = {
+ es:[
+"HTML es un lenguaje de programación.",
+"JavaScript puede manipular el DOM.",
+"CSS sirve para estilos visuales.",
+"Un loop repite instrucciones.",
+"Una variable almacena datos.",
+"Python es un lenguaje de alto nivel.",
+"El DOM representa la estructura de la web.",
+"Un bug es un error en el código.",
+"IF se usa para decisiones.",
+"JavaScript solo funciona en backend.",
+"Una función reutiliza código.",
+"HTML define la estructura.",
+"Un array guarda múltiples valores.",
+"CSS cambia colores y diseño.",
+"JSON es un formato de datos.",
+"Una API conecta sistemas.",
+"Backend es lo que ve el usuario.",
+"Frontend es la parte visual.",
+"Debugging significa crear errores.",
+"Un servidor almacena páginas web.",
+"Git sirve para control de versiones.",
+"Una clase crea objetos.",
+"HTML usa etiquetas como <div>.",
+"JavaScript no maneja eventos.",
+"Un algoritmo es una serie de pasos."
+ ],
+ en:[
+"HTML is a programming language.",
+"JavaScript can manipulate the DOM.",
+"CSS is used for visual styles.",
+"A loop repeats instructions.",
+"A variable stores data.",
+"Python is a high level language.",
+"The DOM represents the structure of the web.",
+"A bug is an error in code.",
+"IF is used for decisions.",
+"JavaScript only works in backend.",
+"A function reuses code.",
+"HTML defines structure.",
+"An array stores multiple values.",
+"CSS changes colors and design.",
+"JSON is a data format.",
+"An API connects systems.",
+"Backend is what users see.",
+"Frontend is the visual part.",
+"Debugging means creating errors.",
+"A server stores websites.",
+"Git is used for version control.",
+"A class creates objects.",
+"HTML uses tags like <div>.",
+"JavaScript does not handle events.",
+"An algorithm is a set of steps."
+ ],
+ fr:[
+"HTML est un langage de programmation.",
+"JavaScript peut manipuler le DOM.",
+"CSS sert aux styles visuels.",
+"Une boucle répète des instructions.",
+"Une variable stocke des données.",
+"Python est un langage de haut niveau.",
+"Le DOM représente la structure du web.",
+"Un bug est une erreur de code.",
+"IF est utilisé pour les décisions.",
+"JavaScript fonctionne seulement backend.",
+"Une fonction réutilise du code.",
+"HTML définit la structure.",
+"Un tableau stocke plusieurs valeurs.",
+"CSS change les couleurs et le design.",
+"JSON est un format de données.",
+"Une API connecte des systèmes.",
+"Backend est ce que voit l’utilisateur.",
+"Frontend est la partie visuelle.",
+"Debugging signifie créer des erreurs.",
+"Un serveur stocke des sites web.",
+"Git sert au contrôle de version.",
+"Une classe crée des objets.",
+"HTML utilise des balises comme <div>.",
+"JavaScript ne gère pas les événements.",
+"Un algorithme est une suite d’étapes."
+ ]
+};
+
+// respuestas correctas
+const answers=[
+0,1,1,1,1,
+1,1,1,1,0,
+1,1,1,1,1,
+1,0,1,0,1,
+1,1,1,0,1
+];
+
+function render(){
+
+ const lang=document.getElementById("lang").value;
+ const t=ui[lang];
+
+ document.getElementById("title").innerText=t.title;
+ document.getElementById("subtitle").innerText=t.subtitle;
+ document.getElementById("btn").innerText=t.btn;
+
+ let html="";
+
+ for(let i=0;i<25;i++){
+  html+=`
+  <div class="question">
+    ${i+1}. ${questions[lang][i]}<br>
+    <select id="q${i}">
+      <option value="-1">--</option>
+      <option value="1">${t.true}</option>
+      <option value="0">${t.false}</option>
+    </select>
+  </div>`;
+ }
+
+ document.getElementById("questions").innerHTML=html;
+}
+
+function resultado(){
+
+ const lang=document.getElementById("lang").value;
+ const t=ui[lang];
+
+ let score=0;
+
+ for(let i=0;i<25;i++){
+  let v=parseInt(document.getElementById("q"+i).value);
+  if(v===answers[i]) score++;
+ }
+
+ let rank;
+
+ if(score==25) rank=t.rank[4];
+ else if(score>=20) rank=t.rank[3];
+ else if(score>=15) rank=t.rank[2];
+ else if(score>=10) rank=t.rank[1];
+ else rank=t.rank[0];
+
+ document.getElementById("result").innerHTML=
+ "Score: "+score+"/25<br>Rank: "+rank;
+}
+
+render();
+
+</script>
+
+</body>
+</html>
